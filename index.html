@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vosem Vendas - Protegido</title>
+    <style>
+        /* Remove todas as margens e barras de rolagem da página */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #ffffff; /* Fundo branco combinando com a planilha */
+        }
+        /* Configura o iframe para ocupar a tela inteira */
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: none; /* Mantém a planilha escondida até digitar a senha correta */
+        }
+        .bloqueado {
+            color: #333333;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 20%;
+        }
+    </style>
+    <script>
+        function verificarSenha() {
+            // Senha definida conforme sua solicitação
+            var senhaCorreta = "infinito"; 
+            
+            var senhaDigitada = prompt("Esta tabela é protegida. Por favor, digite a senha para acessar:");
+
+            if (senhaDigitada === senhaCorreta) {
+                // Se acertar a senha, exibe a planilha
+                document.getElementById("tabela").style.display = "block";
+                document.getElementById("mensagem-erro").style.display = "none";
+            } else {
+                // Se errar ou cancelar
+                alert("Senha incorreta! Acesso negado.");
+                document.getElementById("mensagem-erro").innerHTML = "<h1>Acesso Negado</h1><p>Atualize a página para tentar novamente com a senha correta.</p>";
+            }
+        }
+        
+        // Dispara a validação assim que a página carrega
+        window.onload = verificarSenha;
+    </script>
+</head>
+<body>
+
+    <!-- Mensagem de espera ou erro -->
+    <div id="mensagem-erro" class="bloqueado">
+        <h1>Aguardando autenticação...</h1>
+    </div>
+
+    <!-- Iframe com o link da sua planilha incorporada -->
+    <iframe id="tabela" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vSsPjS4fBp3zB3q-a4qQZ285fonzx_VEDwAfd1O2KW70szuE-tyZ3HiIdaF9LieWWxsjGkfzoEVpWf6/pubhtml?gid=0&amp;single=true&amp;widget=true&amp;headers=false"></iframe>
+
+</body>
+</html>
